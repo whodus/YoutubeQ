@@ -1,26 +1,8 @@
-.overlay {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: rgba(0, 0, 0, 0.3);
-  z-index: 9998;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
 .sidebar {
   position: fixed;
   top: 0;
-  right: -360px;
-  width: 360px;
+  right: 0;
+  width: var(--ytq-sidebar-width, 360px);
   height: 100vh;
   background: var(--ytq-bg, #fff);
   color: var(--ytq-text, #0f0f0f);
@@ -28,13 +10,15 @@
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
-  transition: right 0.3s ease;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.2);
+  border-left: 1px solid var(--ytq-border, #e5e5e5);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
   font-family: 'Roboto', Arial, sans-serif;
 }
 
 .sidebar.open {
-  right: 0;
+  transform: translateX(0);
 }
 
 .sidebar.dark {

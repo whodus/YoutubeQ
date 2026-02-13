@@ -54,12 +54,6 @@ export function Sidebar({ open, onClose, queue, sleepTimer }: SidebarProps) {
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        class={`${styles.overlay} ${open ? styles.open : ''}`}
-        onClick={onClose}
-      />
-
       {/* Sidebar panel */}
       <div
         class={`${styles.sidebar} ${open ? styles.open : ''} ${isDark ? styles.dark : styles.light}`}
@@ -89,7 +83,7 @@ export function Sidebar({ open, onClose, queue, sleepTimer }: SidebarProps) {
 
         <SuggestionsPanel queue={queue} />
 
-        <QueueFooter sleepTimer={sleepTimer} />
+        <QueueFooter sleepTimer={sleepTimer} items={queue.state.items} />
       </div>
     </>
   );

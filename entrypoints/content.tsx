@@ -7,8 +7,8 @@ export default defineContentScript({
 
   async main(ctx) {
     const ui = await createShadowRootUi(ctx, {
-      name: 'youtubeq',
-      position: 'modal',
+      name: 'youtubeq-ui',
+      position: 'inline',
       zIndex: 9999,
       anchor: 'body',
       append: 'last',

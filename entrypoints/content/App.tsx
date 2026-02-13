@@ -6,6 +6,7 @@ import { useYouTubeNavigation } from './hooks/useYouTubeNavigation';
 import { useSleepTimer } from './hooks/useSleepTimer';
 import { injectThumbnailButtons } from './injectors/thumbnailInjector';
 import { injectWatchPageButton } from './injectors/watchPageInjector';
+import { mountHeaderToggle } from './injectors/headerToggleInjector';
 import { onVideoEnded, navigateToVideo, pauseVideo } from '@/lib/youtube/playerControl';
 import { isWatchPage } from '@/lib/youtube/navigation';
 import { sendToBackground } from '@/lib/messaging/messages';
@@ -111,58 +112,15 @@ export default function App() {
     return () => document.removeEventListener('keydown', handler);
   }, []);
 
+  useEffect(() => {
+    const cleanup = mountHeaderToggle(() => {
+      setSidebarOpen((prev) => !prev);
+    });
+    return cleanup;
+  }, [url]);
+
   return (
     <div style={{ pointerEvents: 'none', position: 'fixed', inset: 0, zIndex: 9999 }}>
-      {/* Toggle button */}
-      <button
-        onClick={() => setSidebarOpen((prev) => !prev)}
-        style={{
-          pointerEvents: 'auto',
-          position: 'fixed',
-          right: sidebarOpen ? '360px' : '0',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          zIndex: 9999,
-          width: '32px',
-          height: '64px',
-          border: 'none',
-          borderRadius: '8px 0 0 8px',
-          background: '#ff0000',
-          color: '#fff',
-          cursor: 'pointer',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '14px',
-          fontWeight: 'bold',
-          fontFamily: 'Roboto, Arial, sans-serif',
-          transition: 'right 0.3s ease',
-          boxShadow: '-2px 0 8px rgba(0,0,0,0.3)',
-        }}
-        title="Toggle Queue (Shift+Q)"
-      >
-        <span>Q</span>
-        {queue.state.items.length > 0 && (
-          <span
-            style={{
-              fontSize: '10px',
-              background: '#fff',
-              color: '#ff0000',
-              borderRadius: '50%',
-              width: '16px',
-              height: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginTop: '2px',
-            }}
-          >
-            {queue.state.items.length}
-          </span>
-        )}
-      </button>
-
       {/* Sidebar */}
       <Sidebar
         open={sidebarOpen}

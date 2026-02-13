@@ -1,4 +1,9 @@
-export type SleepTimerMode = 'after_queue' | 'after_n_videos' | 'after_minutes';
+export type SleepTimerMode =
+  | 'after_queue'
+  | 'after_n_videos'
+  | 'after_minutes'
+  | 'until_video'
+  | 'at_time';
 
 export interface SleepTimerState {
   enabled: boolean;

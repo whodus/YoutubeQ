@@ -144,6 +144,21 @@ async function handleVideoEnded(tabId: number): Promise<unknown> {
         state: { ...timer, videosWatched: newCount },
       });
     }
+
+    if (timer.mode === 'until_video') {
+      const queue = await getQueue();
+      if (queue.nowPlayingIndex != null && queue.nowPlayingIndex >= timer.value) {
+        await resetSleepTimer();
+        await chrome.alarms.clear(SLEEP_ALARM_NAME);
+        await broadcastToYouTubeTabs({ type: 'SLEEP_TIMER_EXPIRED' });
+        const updatedTimer = await getSleepTimer();
+        await broadcastToYouTubeTabs({
+          type: 'SLEEP_TIMER_UPDATED',
+          state: updatedTimer,
+        });
+        return { action: 'sleep' };
+      }
+    }
   }
 
   // Try to advance queue
@@ -187,7 +202,12 @@ async function handleSetSleepTimer(
   const timer = {
     ...DEFAULT_SLEEP_TIMER,
     enabled: true,
-    mode: mode as 'after_queue' | 'after_n_videos' | 'after_minutes',
+    mode: mode as
+      | 'after_queue'
+      | 'after_n_videos'
+      | 'after_minutes'
+      | 'until_video'
+      | 'at_time',
     value,
     videosWatched: 0,
     startedAt: Date.now(),
@@ -195,6 +215,15 @@ async function handleSetSleepTimer(
 
   if (mode === 'after_minutes') {
     await chrome.alarms.create(SLEEP_ALARM_NAME, { delayInMinutes: value });
+  }
+
+  if (mode === 'at_time') {
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const targetMinutes = value % (24 * 60);
+    const deltaMinutes =
+      targetMinutes >= nowMinutes ? targetMinutes - nowMinutes : 24 * 60 - nowMinutes + targetMinutes;
+    await chrome.alarms.create(SLEEP_ALARM_NAME, { delayInMinutes: Math.max(1, deltaMinutes) });
   }
 
   const saved = await saveSleepTimer(timer);

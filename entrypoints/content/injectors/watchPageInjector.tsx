@@ -1,10 +1,13 @@
 import { render } from 'preact';
 import { WatchAddButton } from '../components/AddButton/AddButton';
 import { SELECTORS } from '@/lib/youtube/selectors';
+import { ensureAddButtonStyles } from './injectAddButtonStyles';
 
 const WATCH_BTN_ID = 'ytq-watch-add-btn';
 
 export function injectWatchPageButton(showToast: (msg: string) => void): () => void {
+  ensureAddButtonStyles();
+
   let mounted = false;
 
   const inject = () => {

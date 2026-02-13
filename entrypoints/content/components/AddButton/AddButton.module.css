@@ -1,7 +1,5 @@
 .addButton {
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
+  position: relative;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -14,12 +12,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
   z-index: 100;
   font-family: Roboto, Arial, sans-serif;
   line-height: 1;
   padding: 0;
+  pointer-events: auto;
 }
 
 .addButton:hover {
@@ -36,11 +35,6 @@
   opacity: 1;
 }
 
-/* Show button on hover of parent thumbnail container */
-:global(a#thumbnail):hover .addButton,
-:global(ytd-thumbnail):hover .addButton {
-  opacity: 1;
-}
 
 .watchButton {
   display: inline-flex;

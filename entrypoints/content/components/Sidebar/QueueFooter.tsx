@@ -1,21 +1,23 @@
 import { useState } from 'preact/hooks';
 import type { SleepTimerActions } from '../../hooks/useSleepTimer';
+import type { QueueItem } from '@/lib/models';
 import { SleepTimerModal } from '../SleepTimer/SleepTimerModal';
 
 interface QueueFooterProps {
   sleepTimer: SleepTimerActions;
+  items: QueueItem[];
 }
 
-export function QueueFooter({ sleepTimer }: QueueFooterProps) {
+export function QueueFooter({ sleepTimer, items }: QueueFooterProps) {
   const [showModal, setShowModal] = useState(false);
   const { state } = sleepTimer;
 
   const getTimerLabel = (): string => {
-    if (!state.enabled) return 'Sleep timer';
+    if (!state.enabled) return 'Plays until end of queue';
 
     switch (state.mode) {
       case 'after_queue':
-        return 'Stop after queue ends';
+        return 'Plays until end of queue';
       case 'after_n_videos': {
         const remaining = state.value - state.videosWatched;
         return `${remaining} video${remaining !== 1 ? 's' : ''} remaining`;
@@ -28,8 +30,20 @@ export function QueueFooter({ sleepTimer }: QueueFooterProps) {
         }
         return `${state.value}m timer`;
       }
+      case 'until_video': {
+        const target = items[state.value];
+        if (target) return `Stops after: ${target.title}`;
+        return 'Stops after selected video';
+      }
+      case 'at_time': {
+        const hours = Math.floor(state.value / 60)
+          .toString()
+          .padStart(2, '0');
+        const minutes = (state.value % 60).toString().padStart(2, '0');
+        return `Stops at ${hours}:${minutes}`;
+      }
       default:
-        return 'Sleep timer';
+        return 'Queue end';
     }
   };
 
@@ -61,7 +75,7 @@ export function QueueFooter({ sleepTimer }: QueueFooterProps) {
             gap: '6px',
           }}
         >
-          <span>{'\uD83C\uDF19'}</span>
+          <span>{'\u23F2\uFE0F'}</span>
           {getTimerLabel()}
         </button>
 
@@ -86,6 +100,7 @@ export function QueueFooter({ sleepTimer }: QueueFooterProps) {
       {showModal && (
         <SleepTimerModal
           sleepTimer={sleepTimer}
+          items={items}
           onClose={() => setShowModal(false)}
         />
       )}
