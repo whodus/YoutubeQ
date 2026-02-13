@@ -1,0 +1,85 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -360px;
+  width: 360px;
+  height: 100vh;
+  background: var(--ytq-bg, #fff);
+  color: var(--ytq-text, #0f0f0f);
+  z-index: 9999;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar.dark {
+  --ytq-bg: #212121;
+  --ytq-text: #fff;
+  --ytq-text-secondary: #aaa;
+  --ytq-border: #383838;
+  --ytq-hover: rgba(255, 255, 255, 0.1);
+  --ytq-now-playing-bg: rgba(255, 0, 0, 0.1);
+  --ytq-item-bg: transparent;
+  --ytq-scrollbar-thumb: #555;
+}
+
+.sidebar.light {
+  --ytq-bg: #fff;
+  --ytq-text: #0f0f0f;
+  --ytq-text-secondary: #606060;
+  --ytq-border: #e5e5e5;
+  --ytq-hover: rgba(0, 0, 0, 0.05);
+  --ytq-now-playing-bg: rgba(255, 0, 0, 0.05);
+  --ytq-item-bg: transparent;
+  --ytq-scrollbar-thumb: #ccc;
+}
+
+.queueList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.queueList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.queueList::-webkit-scrollbar-thumb {
+  background: var(--ytq-scrollbar-thumb, #ccc);
+  border-radius: 3px;
+}
+
+.sortableGhost {
+  opacity: 0.4;
+}
+
+.sortableDrag {
+  background: var(--ytq-bg, #fff) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}

@@ -1,0 +1,121 @@
+.container {
+  border-top: 1px solid var(--ytq-border, #e5e5e5);
+  max-height: 300px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ytq-text-secondary, #606060);
+}
+
+.header:hover {
+  background: var(--ytq-hover, rgba(0, 0, 0, 0.05));
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+  font-size: 12px;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.list {
+  overflow-y: auto;
+  max-height: 240px;
+  padding: 0;
+}
+
+.list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.list::-webkit-scrollbar-thumb {
+  background: var(--ytq-scrollbar-thumb, #ccc);
+  border-radius: 2px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: default;
+  transition: background 0.15s ease;
+}
+
+.item:hover {
+  background: var(--ytq-hover, rgba(0, 0, 0, 0.05));
+}
+
+.thumb {
+  width: 64px;
+  height: 36px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 12px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel {
+  font-size: 11px;
+  color: var(--ytq-text-secondary, #606060);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.addBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ytq-hover, rgba(0, 0, 0, 0.05));
+  color: var(--ytq-text, #0f0f0f);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  line-height: 1;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.addBtn:hover {
+  background: #ff0000;
+  color: #fff;
+}

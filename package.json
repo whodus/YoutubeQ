@@ -1,0 +1,24 @@
+{
+  "name": "youtubeq",
+  "description": "YouTube Video Queue Extension — build a queue, manage playback, and sleep timer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt --browser firefox",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "preact": "^10.25.4",
+    "sortablejs": "^1.15.6"
+  },
+  "devDependencies": {
+    "@types/sortablejs": "^1.15.8",
+    "typescript": "^5.7.3",
+    "wxt": "^0.20.4",
+    "@preact/preset-vite": "^2.9.4"
+  }
+}

@@ -1,0 +1,134 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--ytq-bg, #fff);
+  color: var(--ytq-text, #0f0f0f);
+  border-radius: 12px;
+  padding: 24px;
+  width: 300px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.modeOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border: none;
+  background: none;
+  color: inherit;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.modeOption:hover {
+  background: var(--ytq-hover, rgba(0, 0, 0, 0.05));
+}
+
+.modeOption.selected {
+  background: rgba(255, 0, 0, 0.1);
+  color: #ff0000;
+}
+
+.radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--ytq-text-secondary, #606060);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radio.checked {
+  border-color: #ff0000;
+}
+
+.radio.checked::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff0000;
+}
+
+.valueInput {
+  width: 60px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--ytq-border, #e5e5e5);
+  background: var(--ytq-bg, #fff);
+  color: var(--ytq-text, #0f0f0f);
+  font-size: 14px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.valueInput:focus {
+  outline: none;
+  border-color: #ff0000;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.cancelBtn {
+  padding: 8px 16px;
+  border-radius: 18px;
+  border: none;
+  background: var(--ytq-hover, rgba(0, 0, 0, 0.05));
+  color: var(--ytq-text, #0f0f0f);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.setBtn {
+  padding: 8px 20px;
+  border-radius: 18px;
+  border: none;
+  background: #ff0000;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.setBtn:hover {
+  background: #d40000;
+}
